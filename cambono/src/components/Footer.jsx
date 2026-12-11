@@ -1,0 +1,3 @@
+import { Waves, MapPin } from 'lucide-react'
+import '../styles/Footer.css'
+export default function Footer(){return <footer id="contacto" className="pie"><div className="pie-grid"><div><a className="logo" href="#inicio"><Waves size={36}/><span>CAMBOÑO<small>CONSERVAS DEL ATLÁNTICO</small></span></a><p>El sabor auténtico del Atlántico.</p></div><div><h3>Explora</h3><a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a></div><div><h3>Nuestro origen</h3><a href="#origen">Rías Baixas</a><p><MapPin size={16}/> Galicia, España</p></div></div><div className="copyright">© {new Date().getFullYear()} Camboño · Proyecto web</div></footer>}
