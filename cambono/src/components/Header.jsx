@@ -229,10 +229,15 @@ export default function Header() {
 
                                     <div className="perfil-separador" />
 
+                                    {/* Acceso a Mi perfil */}
                                     <button
                                         type="button"
                                         className="perfil-opcion"
-                                        disabled
+                                        onClick={() => {
+                                            setPerfilAbierto(false);
+                                            setAbierto(false);
+                                            window.location.assign('/mi-cuenta');
+                                        }}
                                     >
                                         <UserRound size={18} />
                                         Mi perfil
