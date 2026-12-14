@@ -1,14 +1,50 @@
 import { useState } from 'react';
+import { supabase } from '../services/supabase';
 import { Mail, UserRound, ArrowRight } from 'lucide-react';
 import { AuthLayout, CampoClave } from './Login';
 import '../styles/Registro.css';
 export default function Registro() {
     const [mensaje, setMensaje] = useState('');
-    function registrar(e) {
+    const [cargando, setCargando] = useState(false);
+
+    async function registrar(e) {
         e.preventDefault();
         const datos = new FormData(e.currentTarget);
-        setMensaje(datos.get('password') !== datos.get('confirmar') ? 'Las contraseñas no coinciden.' : 'Formulario validado. El registro estará disponible al conectar Supabase.');
+        setMensaje('');
+
+        if (datos.get('password') !== datos.get('confirmar')) {
+            setMensaje('Las contraseñas no coinciden.');
+            return;
+        }
+
+        setCargando(true);
+        try {
+            const { data, error } = await supabase.auth.signUp({
+                email: datos.get('email').trim(),
+                password: datos.get('password'),
+                options: {
+                    data: { nombre: datos.get('nombre').trim() },
+                    emailRedirectTo: window.location.origin + '/login'
+                }
+            });
+
+            if (error) {
+                setMensaje('No se pudo completar el registro. Revisa los datos o inténtalo más tarde.');
+                return;
+            }
+
+            if (data.session) {
+                window.location.assign('/');
+            } else {
+                setMensaje('Si el registro se ha completado, recibirás un correo para confirmar tu cuenta.');
+            }
+        } catch {
+            setMensaje('No se pudo conectar. Inténtalo de nuevo.');
+        } finally {
+            setCargando(false);
+        }
     }
+
     return (<AuthLayout>
       <div className="registro">
         <h1>Crear una cuenta</h1>
@@ -27,7 +63,7 @@ export default function Registro() {
           </label>
           <CampoClave autoComplete="new-password"/>
           <CampoClave label="Confirmar contraseña" name="confirmar" autoComplete="new-password"/>
-          <button className="auth-primary" type="submit">Crear cuenta <ArrowRight size={19}/>
+          <button className="auth-primary" type="submit" disabled={cargando}>{cargando ? 'Creando cuenta...' : 'Crear cuenta'} <ArrowRight size={19}/>
           </button>
         </form>
         <p className="auth-switch">¿Ya tienes una cuenta? <a href="/login">Inicia sesión</a>
