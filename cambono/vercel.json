@@ -1,1 +1,8 @@
-{"rewrites":[{"source":"/login","destination":"/index.html"},{"source":"/registro","destination":"/index.html"}]}
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
