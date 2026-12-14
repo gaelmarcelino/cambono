@@ -1,7 +1,14 @@
 
 import { useState } from 'react';
 import { supabase } from '../services/supabase';
-import { Mail, UserRound, ArrowRight } from 'lucide-react';
+
+import {
+    Mail,
+    UserRound,
+    ArrowRight,
+    UserRoundCheck
+} from 'lucide-react';
+
 import { AuthLayout, CampoClave } from './Login';
 import '../styles/Registro.css';
 
@@ -9,6 +16,7 @@ export default function Registro() {
 
     const [mensaje, setMensaje] = useState('');
     const [cargando, setCargando] = useState(false);
+    const [cuentaExistente, setCuentaExistente] = useState(false);
 
     async function registrar(e) {
 
@@ -22,6 +30,7 @@ export default function Registro() {
         const confirmar = datos.get('confirmar');
 
         setMensaje('');
+        setCuentaExistente(false);
 
         if (!nombre) {
             setMensaje('Introduce tu nombre completo.');
@@ -29,7 +38,9 @@ export default function Registro() {
         }
 
         if (password.length < 8) {
-            setMensaje('La contraseña debe tener al menos 8 caracteres.');
+            setMensaje(
+                'La contraseña debe tener al menos 8 caracteres.'
+            );
             return;
         }
 
@@ -60,9 +71,7 @@ export default function Registro() {
                     error.code === 'user_already_exists' ||
                     error.code === 'email_exists'
                 ) {
-                    setMensaje(
-                        'Ya existe una cuenta con este correo electrónico. Inicia sesión para continuar.'
-                    );
+                    setCuentaExistente(true);
                     return;
                 }
 
@@ -84,35 +93,20 @@ export default function Registro() {
                 }
 
                 setMensaje(
-                    'No se pudo completar el registro. Revisa los datos o inténtalo más tarde.'
+                    'No se pudo completar el registro. Inténtalo de nuevo.'
                 );
 
-                return;
-            }
-
-            // Supabase puede ocultar los registros duplicados
-            if (
-                data.user &&
-                Array.isArray(data.user.identities) &&
-                data.user.identities.length === 0
-            ) {
-                setMensaje(
-                    'Si ya tienes una cuenta con este correo, inicia sesión. Si eres nuevo, revisa tu bandeja de entrada.'
-                );
                 return;
             }
 
             if (data.session) {
-
                 window.location.assign('/');
-
-            } else {
-
-                setMensaje(
-                    'Revisa tu correo electrónico para confirmar tu cuenta. Si ya estabas registrado, puedes iniciar sesión.'
-                );
-
+                return;
             }
+
+            setMensaje(
+                'Si todavía no tienes una cuenta, recibirás un correo para confirmar tu registro. Si ya estás registrado, inicia sesión.'
+            );
 
         } catch {
 
@@ -222,6 +216,42 @@ export default function Registro() {
 
                 </p>
 
+                {/* Aviso de cuenta existente */}
+
+                {cuentaExistente && (
+
+                    <div
+                        className="registro-existente"
+                        role="status"
+                    >
+
+                        <div className="registro-existente-icono">
+                            <UserRoundCheck size={28} />
+                        </div>
+
+                        <h3>
+                            Correo electrónico ya registrado
+                        </h3>
+
+                        <p>
+                            Ya tienes una cuenta en Camboño.
+                            Inicia sesión para continuar.
+                        </p>
+
+                        <a
+                            href="/login"
+                            className="registro-acceder"
+                        >
+                            Acceder a mi cuenta
+                            <ArrowRight size={18} />
+                        </a>
+
+                    </div>
+
+                )}
+
+                {/* Otros mensajes */}
+
                 {mensaje && (
 
                     <p
@@ -239,3 +269,4 @@ export default function Registro() {
 
     );
 }
+

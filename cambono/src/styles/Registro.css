@@ -1,1 +1,58 @@
 .registro .auth-form{gap:15px}.registro .auth-primary{margin-top:6px}
+
+/* Aviso de cuenta existente */
+
+.registro-existente {
+    margin-top: 24px;
+    padding: 26px 20px;
+    background: #faf8f3;
+    border: 1px solid #e5ddcd;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.registro-existente-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 16px;
+    background: #eee7d8;
+    color: #92733d;
+    border-radius: 50%;
+}
+
+.registro-existente h3 {
+    color: #092330;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.registro-existente p {
+    color: #647078;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 22px;
+}
+
+.registro-acceder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #092330;
+    color: white;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+.registro-acceder:hover {
+    background: #174356;
+    color: white;
+}
