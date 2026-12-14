@@ -53,6 +53,22 @@ export default function Registro() {
 
         try {
 
+            // Comprobar si el correo ya está registrado
+
+            const { data: comprobacion, error: errorComprobacion } =
+                await supabase.functions.invoke('check-email', {
+                    body: { email }
+                });
+
+            if (!errorComprobacion && comprobacion?.exists === true) {
+                setCuentaExistente(true);
+                return;
+            }
+
+            // Registrar al usuario.
+            // Si la comprobación no está disponible,
+            // utilizamos el registro normal de Supabase.
+
             const { data, error } = await supabase.auth.signUp({
                 email,
                 password,
@@ -87,7 +103,7 @@ export default function Registro() {
                     error.status === 429
                 ) {
                     setMensaje(
-                        'Has realizado demasiados intentos. Espera unos minutos y vuelve a intentarlo.'
+                        'Has realizado demasiados intentos. Inténtalo más tarde.'
                     );
                     return;
                 }
@@ -197,7 +213,7 @@ export default function Registro() {
                     >
 
                         {cargando
-                            ? 'Creando cuenta...'
+                            ? 'Comprobando datos...'
                             : 'Crear cuenta'}
 
                         <ArrowRight size={19} />
@@ -215,8 +231,6 @@ export default function Registro() {
                     </a>
 
                 </p>
-
-                {/* Aviso de cuenta existente */}
 
                 {cuentaExistente && (
 
@@ -250,8 +264,6 @@ export default function Registro() {
 
                 )}
 
-                {/* Otros mensajes */}
-
                 {mensaje && (
 
                     <p
@@ -269,4 +281,3 @@ export default function Registro() {
 
     );
 }
-
