@@ -154,7 +154,7 @@ export default function Login() {
         }
     }
 
-    // Inicio de sesión con Google
+    // Inicio de sesión con Google y selector de cuentas
     async function iniciarSesionGoogle() {
 
         setMensaje('');
@@ -164,7 +164,10 @@ export default function Login() {
             const { error } = await supabase.auth.signInWithOAuth({
                 provider: 'google',
                 options: {
-                    redirectTo: window.location.origin + '/'
+                    redirectTo: window.location.origin + '/',
+                    queryParams: {
+                        prompt: 'select_account'
+                    }
                 }
             });
 
